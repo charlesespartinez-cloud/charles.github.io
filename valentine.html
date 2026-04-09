@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffccd5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+/* NAME SCREEN */
+.name-screen {
+    display: block;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ENVELOPE */
+.envelope {
+    display: none;
+    width: 300px;
+    height: 200px;
+    background: #ff8fab;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.flap {
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #ff5d8f;
+    position: absolute;
+    top: -100px;
+    left: 0;
+    transition: 0.5s;
+}
+
+.letter {
+    position: absolute;
+    width: 280px;
+    height: 300px;
+    background: white;
+    top: 10px;
+    left: 10px;
+    border-radius: 10px;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    transform: scale(0);
+    transition: 0.5s;
+    font-size: 14px;
+    color: black;
+    text-align: center;
+}
+
+/* OPEN EFFECT */
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.open .letter {
+    transform: scale(1);
+}
+
+/* Cursor effect */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    background: black;
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: bottom;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="Panaginip.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- NAME INPUT -->
+<div class="name-screen" id="nameScreen">
+    <h2>Please Enter Your Name 🥺</h2>
+    <input type="text" id="nameInput" placeholder="Your name here...">
+    <br>
+    <button onclick="start()">Continue 💖</button>
+</div>
+
+<!-- ENVELOPE -->
+<div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter" id="letterContent">
+        <h2>💌</h2>
+        <p id="typedText"></p><span class="cursor"></span>
+    </div>
+</div>
+
+<script>
+let fullText = "";
+let index = 0;
+
+function start() {
+    const name = document.getElementById("nameInput").value;
+
+    if (name.trim() === "") {
+        alert("Please enter your name first 😤");
+        return;
+    }
+
+    // Hide name input and show envelope
+    document.getElementById("nameScreen").style.display = "none";
+    const envelope = document.getElementById("envelope");
+    envelope.style.display = "block";
+
+    // Play background music
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.5;
+    music.play();
+
+    // Prepare the message
+    fullText = `Hi ${name}...
+
+Crush pala kita hahahahhahahah,
+
+To be honest I've never felt this feeling before na kung saan I've admired someone so passionately (di Ako nag sasawa kausap at kalaro ka).. ikaw din pala Yung sumira sa isang paniniwala ko. dati Kasi naniniwala Ako na everything about love revolves about preferences ng Isang tao, pero Mali pala yun. You've made me realize na Ang love is not about preferences at all but rather the connection, bond and the comfort built between two person at yes pwede mong mahalin ang Isang tao pero di mo pwedeng pilitin na mahalin ka nya pabalik.
+
+To clarify things Nag confess Ako Sayo Hindi dahil inaasahan ko na you will reciprocate my feelings kundi gusto ko lang ipaalam kung gaano kita na-aappreciate.
+
+The way you talk, the way you carry yourself, the way you tie your hair, the way you drink your bottle and the way you curse a person gamit ang malutong mong (le is che) hahahahahah 💖`;
+
+    // Open envelope and start typing
+    envelope.classList.add("open");
+    typeWriter();
+}
+
+function typeWriter() {
+    const typedTextEl = document.getElementById("typedText");
+    const letterEl = document.getElementById("letterContent");
+
+    if (index < fullText.length) {
+        typedTextEl.innerHTML += fullText.charAt(index) === "\n" ? "<br><br>" : fullText.charAt(index);
+        index++;
+        // Auto scroll as it types
+        letterEl.scrollTop = letterEl.scrollHeight;
+        setTimeout(typeWriter, 30);
+    }
+}
+</script>
+
+</body>
+</html>
